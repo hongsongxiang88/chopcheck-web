@@ -6,10 +6,10 @@ import SearchBar from '@/components/SearchBar';
 import CompanyList from '@/components/CompanyList';
 import UnlockModal from '@/components/UnlockModal';
 import Toast from '@/components/Toast';
+import PricingSection from '@/components/PricingSection'; // 🔥 新增引入
 import type { SearchResponse } from '@/lib/types';
 import Link from 'next/link';
 
-// 🔥 将原本的主页逻辑抽离成内部组件，为了配合 useSearchParams 使用
 function HomeContent() {
   const searchParams = useSearchParams();
   
@@ -41,15 +41,13 @@ function HomeContent() {
     setUserId(uid);
   }, []);
 
-  // 🔥 新增：监听 URL 参数，实现从博客页跳转后自动搜索
+  // 监听 URL 参数，实现从博客页跳转后自动搜索
   useEffect(() => {
     const q = searchParams.get('q');
     if (q) {
       setKeyword(q);
-      // 延迟执行，确保 DOM 已经挂载，滚动效果生效
       setTimeout(() => {
         performSearch(q);
-        // 搜索完成后，使用 history API 清理 URL 上的 ?q= 参数，保持首页干净
         window.history.replaceState(null, '', '/');
       }, 100);
     }
@@ -104,7 +102,6 @@ function HomeContent() {
     toastTimer.current = setTimeout(() => setToast(null), 2400);
   }
 
-  // 🔥 改造：将搜索逻辑提取成一个接收参数的函数，方便复用
   async function performSearch(searchKeyword: string) {
     if (!searchKeyword || loading) return;
 
@@ -141,7 +138,6 @@ function HomeContent() {
     }
   }
 
-  // 表单提交触发搜索
   function runSearch() {
     performSearch(keyword.trim());
   }
@@ -234,7 +230,11 @@ function HomeContent() {
               <p className="mb-1">Search by English keyword, Chinese keyword, or Unified Social Credit Code.</p>
               <p>Try a sample search like <span className="text-paper">"zijing"</span> and get <strong className="text-paper font-semibold">3 free lookups a week</strong>. No account needed.</p>
             </div>
-            <Link href="/pricing" className="text-chop hover:underline whitespace-nowrap mt-2 sm:mt-0">View pricing →</Link>
+          </div>
+
+          {/* 🔥 核心修改：把原来的 View pricing 替换成 PricingSection 卡片 */}
+          <div className="mt-10">
+            <PricingSection userId={userId} />
           </div>
 
           {error && (
@@ -314,7 +314,6 @@ function HomeContent() {
   );
 }
 
-// 🔥 最外层导出：用 Suspense 包裹，防止 useSearchParams 引发的构建报错
 export default function Home() {
   return (
     <Suspense fallback={<div className="min-h-screen bg-ink"></div>}>
