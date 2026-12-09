@@ -30,12 +30,8 @@ export default function PricingPage() {
         
         {/* 直接渲染价格卡片 */}
         <div className="w-full max-w-md">
-          <PricingSection 
-            onBuySingle={() => {
-              // 因为在这个页面没有选中具体的公司，所以点击购买直接跳回主页让用户去搜索
-              window.location.href = '/';
-            }}
-          />
+          <PricingSection userId="" /> 
+
         </div>
         
         {/* 底部的辅助链接 */}
