@@ -22,8 +22,8 @@ export default function PricingSection({ userId, companyId = 'HOME_PAGE' }: Prop
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* 1. 基础尽调报告 ($9.9) */}
-          <div className="bg-panel rounded-lg p-5 border border-line hover:border-jade/50 transition-colors flex flex-col">
+          {/* 1. 基础尽调报告 ($9.9) - 仅展示，不可点击 */}
+          <div className="bg-panel rounded-lg p-5 border border-line transition-colors flex flex-col opacity-90">
             <div className="mb-4">
               <h3 className="text-base font-bold text-paper mb-1">Basic Due Diligence</h3>
               <p className="text-xs text-muted h-8">Deep background check based on public registry data.</p>
@@ -38,9 +38,10 @@ export default function PricingSection({ userId, companyId = 'HOME_PAGE' }: Prop
               <li className="flex items-start"><span className="text-jade mr-2">✔</span> Historical Court Enforcement</li>
             </ul>
             <div className="mt-auto">
+              {/* 🔥 修改点：去掉了 onClick，添加了 disabled 和不可点击的样式 */}
               <button 
-                onClick={() => setSelectedService('basic')}
-                className="w-full py-2.5 bg-[#2A2D31] hover:bg-[#32363B] text-paper text-sm font-semibold rounded transition-colors mb-3"
+                disabled
+                className="w-full py-2.5 bg-[#2A2D31]/50 text-muted/50 text-sm font-semibold rounded cursor-not-allowed mb-3"
               >
                 Unlock Report ($9.9)
               </button>
@@ -91,14 +92,15 @@ export default function PricingSection({ userId, companyId = 'HOME_PAGE' }: Prop
             </div>
           </div>
 
-          {/* 3. 出货前检验 PSI $500 */}
+          {/* 3. 出货前检验 PSI ($550) */}
           <div className="bg-panel rounded-lg p-5 border border-line hover:border-emerald-500/50 transition-colors flex flex-col">
             <div className="mb-4">
               <h3 className="text-base font-bold text-paper mb-1">Pre-Shipment Inspection</h3>
               <p className="text-xs text-muted h-8">Quality control before you pay the balance.</p>
             </div>
+            {/* 🔥 修改点：价格改为 $550 */}
             <div className="text-3xl font-extrabold text-paper mb-5">
-              $500 <span className="text-xs font-normal text-muted">/ batch</span>
+              $550 <span className="text-xs font-normal text-muted">/ batch</span>
             </div>
             <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
               <li className="flex items-start"><span className="text-emerald-400 mr-2">🔢</span> Quantity Verification</li>
@@ -111,7 +113,7 @@ export default function PricingSection({ userId, companyId = 'HOME_PAGE' }: Prop
                 onClick={() => setSelectedService('psi')}
                 className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded transition-colors mb-3"
               >
-                Book Inspection ($500)
+                Book Inspection ($550)
               </button>
               <a 
                 href="/sample_psi.pdf" 
@@ -132,12 +134,8 @@ export default function PricingSection({ userId, companyId = 'HOME_PAGE' }: Prop
         onClose={() => setSelectedService(null)}
         onConfirm={() => {
           setSelectedService(null);
-          // 如果买的是 $9.9 的报告，跳转去让用户搜索
-          if (selectedService === 'basic') {
-            alert('Payment successful! Please search for a company to view its report.');
-          } else {
-            alert('Payment successful! We will contact you via email shortly.');
-          }
+          // 跳回首页的逻辑保持原有
+          window.location.href = '/';
         }}
         userId={userId}
         companyId={companyId}

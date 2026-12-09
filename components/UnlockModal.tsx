@@ -49,14 +49,14 @@ const SERVICE_CONFIG = {
   },
   psi: {
     title: 'Book Pre-Shipment Inspection',
-    price: '$500',
+    price: '$550',
     desc: (
       <>
         Pay <strong className="text-foreground">$500</strong> to book a PSI. Our inspectors will check quantity, 
         quality (AQL 2.5), packaging, and provide a final "Pass/Fail" report with detailed photos before you pay your supplier.
       </>
     ),
-    btnText: 'Pay $500'
+    btnText: 'Pay $550'
   }
 };
 
