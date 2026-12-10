@@ -9,6 +9,29 @@ export type Post = {
 
 export const posts: Post[] = [
     {
+    slug: 'psychology-of-fraud-before-wiring-deposit-china',
+    title: 'The Psychology of a Wire Transfer: 5 Behavioral Red Flags Before Paying a Chinese Supplier',
+    description: 'Fraudsters rarely fail a public registry check because they use real shell companies. The strongest defense before wiring a deposit is recognizing behavioral red flags in the sales process.',
+    date: '2026-12-02',
+    tags: ['China supplier fraud prevention', 'behavioral red flags Chinese supplier', 'wire transfer scam China', 'China sourcing risk management'],
+    content: `
+      <p>Most buyer guides focus on what to look up: company registration status, legal representative, court records. These checks are essential. But experienced fraudsters rarely get caught by a basic registry check—they simply register a legitimate-looking shell company specifically to pass that check. The actual trap is often sprung in how they communicate with you.</p>
+      <p>When you are about to wire thousands of dollars to an entity you have never met, you need to watch for behavioral red flags. These are the signs that the person on the other end is optimizing for a quick payout, not a long-term partnership.</p>
+      <h2>1. The "Last Day of Promotion" Urgency</h2>
+      <p>A legitimate manufacturer is happy to wait a week for your due diligence. A fraudster creates artificial scarcity. They will tell you a shipping container is leaving tomorrow, or a special raw material discount expires at midnight, and demand the deposit immediately to "lock in" the price. Urgency is the most common tool used to bypass your rational decision-making. Whenever you feel rushed, treat it as a flashing red light.</p>
+      <h2>2. The Sudden Change of Bank Details</h2>
+      <p>You receive a legitimate-looking invoice and Proforma Invoice (PI) from the supplier. Then, just before you wire the money, the sales rep emails you: "Our company bank account is under audit this week, please send the deposit to our accountant's personal account, or to our Hong Kong branch instead." This is almost always a red flag. Company bank accounts in China are strictly regulated, and a sudden change of beneficiary—especially to a personal account—is a classic signature of an internal fraud or an email hijacking scam.</p>
+      <h2>3. Refusal to Do a Live Video Walkthrough</h2>
+      <p>If the supplier claims to be a factory, ask for a live video call where they walk through the workshop and show you the production line. A real factory owner will usually be proud to show off their machines. A trading company using "borrowed" factory photos will suddenly make excuses: the internet is bad, the workshop manager is on holiday, or they cannot film for "security reasons." Reluctance to provide unscripted, real-time visual evidence is a strong behavioral indicator of a middleman or a fake.</p>
+      <h2>4. Over-Politeness and Avoiding Hard Questions</h2>
+      <p>Another subtle sign is a sales representative who is extremely friendly but completely avoids answering structural questions. If you ask, "Can you send me your latest annual report to confirm paid-in capital?" and they reply with a smiling face emoji and a vague promise to "look into it," but never actually send the document, that is a red flag. A professional supplier will have a standard corporate information sheet ready to share; a fraudster will deflect because the data doesn't support their claims.</p>
+      <h2>5. The "Too Good to Be True" Price</h2>
+      <p>If the quoted price is 30% below the market average, it is not a bargain—it is bait. Fraudulent suppliers often use this tactic to secure the deposit. Once the money is in their account, they either disappear, send worthless goods, or claim the raw material prices suddenly spiked and demand more money before shipping. Always compare the quoted price against the market average; if it is significantly lower, the risk profile of that supplier is immediately elevated.</p>
+      <h2>Combine Behavior with Data</h2>
+      <p>Behavioral red flags are your first line of defense, but they should not be the only one. Before any wire transfer, pair your gut feeling with a structured public registry check on <a href="https://www.duediligences.org" target="_blank" rel="noopener noreferrer">ChopCheck (duediligences.org)</a> to confirm the company’s legal status and ownership. If the behavior feels off, or the transaction is unusually large, a custom investigation can verify whether the person you are talking to actually has the authority to act for the company named on the contract.</p>
+    `,
+  },
+    {
     slug: 'what-to-check-before-wiring-deposit-china-supplier',
     title: 'What to Check Before Wiring a Deposit to a Supplier in China',
     description: 'A wire transfer leaves your bank in seconds and is nearly impossible to reverse. Here are the seven checks every buyer should complete before sending a deposit to a Chinese supplier.',
