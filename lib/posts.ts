@@ -9,6 +9,33 @@ export type Post = {
 
 export const posts: Post[] = [
     {
+    slug: 'what-to-check-before-wiring-deposit-china-supplier',
+    title: 'What to Check Before Wiring a Deposit to a Supplier in China',
+    description: 'A wire transfer leaves your bank in seconds and is nearly impossible to reverse. Here are the seven checks every buyer should complete before sending a deposit to a Chinese supplier.',
+    date: '2026-12-01',
+    tags: ['what to check before wiring deposit China supplier', 'China supplier bank account verification', 'verify Chinese supplier business license', 'China supplier due diligence before payment'],
+    content: `
+      <p>Wiring a deposit to a new Chinese supplier is the single riskiest moment in a cross-border purchase. Once the funds leave your account, recovery is slow, expensive, and often unsuccessful. Product quality problems can be negotiated; a deposit sent to a fraudulent or insolvent entity usually cannot be recovered.</p>
+      <p>Before you release any money, run the supplier through this practical checklist. None of these steps requires a flight to China, and most can be completed in under an hour.</p>
+      <h2>1. Confirm the Company Still Legally Exists</h2>
+      <p>Look up the company on China's public business registry and check its operating status. A status of 存续 (surviving) or 在业 (in operation) means the entity is active. 吊销 (revoked) means the license has been withdrawn, and 注销 (deregistered) means the company has formally dissolved. Never wire funds to a company in either of the latter two states, no matter how convincing the sales conversation has been.</p>
+      <h2>2. Match the Beneficiary Name Exactly</h2>
+      <p>The bank account name on your wire instructions must match the Chinese company name on the Business License, typically in pinyin form. A request to pay a personal account, a Hong Kong holding company, or a third-party trading agent is a serious red flag. Fraudsters frequently exploit name mismatches to redirect deposits, and banks are rarely obligated to reverse the transfer.</p>
+      <h2>3. Compare Subscribed and Paid-In Capital</h2>
+      <p>Registered capital on an old license is only a promise. Check the latest annual filing to see how much of that capital has actually been paid in (实缴). A company with 10 million RMB subscribed but only 500,000 RMB paid in is thinly capitalized, and its ability to cover a defective shipment or a refund claim is limited.</p>
+      <h2>4. Verify the Business Scope and Headcount</h2>
+      <p>If you are paying factory prices, the Business Scope (经营范围) should explicitly include production or manufacturing terms, not just wholesale and retail trade. Then check the social security headcount in the annual report: a claimed 200-worker plant that insures only three employees is almost certainly a trading desk, not a manufacturer.</p>
+      <h2>5. Screen Court Records and Blacklists</h2>
+      <p>Search both the company and its Legal Representative for enforcement records and the Supreme People's Court Dishonest Judgment Debtor list (失信被执行人). Active enforcement cases can freeze bank accounts without notice, and a Legal Representative subject to High-Consumption Restriction Orders cannot legally travel by air or high-speed rail. Either signal points to a supplier under financial stress.</p>
+      <h2>6. Watch for Recent Structural Changes</h2>
+      <p>Review the corporate change log for sudden capital reductions, legal representative swaps, or address changes in the weeks before your order. These can indicate a company preparing to limit liability or shed assets ahead of commercial disputes. A 90 percent capital reduction combined with a new Legal Representative is a strong warning sign.</p>
+      <h2>7. Insist on Live Visual Proof for First Orders</h2>
+      <p>For any first-time bulk order, request an unscripted live video walkthrough of the production floor, raw material stock, and machinery nameplates. Edited promotional videos and borrowed showroom footage are common. A live session scheduled without advance notice is far harder to stage.</p>
+      <h2>Run the Baseline Check First</h2>
+      <p>You can confirm legal status, paid-in capital, business scope, headcount, and public risk signals in seconds on <a href="https://www.duediligences.org" target="_blank" rel="noopener noreferrer">ChopCheck (duediligences.org)</a>. When the transaction is large or the structure is complex, follow up with a custom investigation before releasing the deposit. Fifteen minutes of verification is the cheapest insurance you will ever buy for a cross-border order.</p>
+    `,
+  },
+    {
     slug: 'beyond-tier-1-uflpa-csddd-china-supplier-due-diligence',
     title: 'Beyond Tier-1: Why Checking Only Your Chinese Supplier’s Business License Is No Longer Enough',
     description: 'With UFLPA and EU CSDDD enforcement expanding into electronics, metals, and auto parts, verifying only your Tier-1 Chinese supplier leaves shipments exposed to customs detention.',
