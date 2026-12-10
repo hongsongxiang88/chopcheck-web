@@ -1,28 +1,29 @@
 import { GoogleAnalytics } from '@next/third-parties/google'
 import type { Metadata } from 'next';
-import { Fraunces, IBM_Plex_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+// 1. Fraunces - 改为本地加载
+const fraunces = localFont({
+  src: './fonts/Fraunces-VariableFont_SOFT,WONK,opsz,wght.ttf',
   variable: '--font-fraunces',
+  display: 'swap',
+  weight: '400 600', // 可变字体支持字重范围
 });
 
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+// 2. IBM Plex Sans - 改为本地加载
+const plexSans = localFont({
+  src: './fonts/IBMPlexSans-VariableFont_wdth,wght.ttf',
   variable: '--font-plex-sans',
+  display: 'swap',
+  weight: '400 600',
 });
 
-// 🔥 这里改成了引入本地字体
+// 3. JetBrains Mono (已经改好的)
 const plexMono = localFont({
-  // 路径指向你刚才放置的 .ttf 文件
   src: './fonts/JetBrainsMono-VariableFont_wght.ttf',
   variable: '--font-plex-mono',
   display: 'swap',
-  // 可变字体指定字重范围
   weight: '400 600',
 });
 
