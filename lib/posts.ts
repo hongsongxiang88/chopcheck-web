@@ -108,12 +108,12 @@ export const posts: Post[] = [
   },
   {
     slug: 'navigating-china-data-compliance-legal-osint-due-diligence',
-    title: 'Navigating China’s Data Compliance: What Corporate Information Can Buyers Legally Verify?',
+    title: 'KYC in China & Data Compliance: What Corporate Information Can Buyers Legally Verify?',
     description: 'With stricter data security rules in China, overseas companies must ensure their supplier background checks rely strictly on lawful, official public records.',
     date: '2026-11-14',
-    tags: ['China corporate background check', 'legal business verification in China', 'China enterprise credit information lookup', 'KYB compliance for Chinese suppliers'],
+    tags: ['KYC in China', 'legal business verification in China', 'China enterprise credit information lookup', 'KYB compliance for Chinese suppliers'],
     content: `
-      <p>As China strengthens its Data Security Law and cross-border data transfer rules, international compliance teams often ask whether it is still legal and safe to run background checks on Chinese suppliers. The answer is yes—provided your due diligence relies strictly on lawful, authoritative public records rather than gray-market data brokers.</p>
+      <p>As China strengthens its Data Security Law and cross-border data transfer rules, international risk and compliance teams often ask whether conducting KYC in China or running background checks on local suppliers is still legal and safe. The answer is yes—provided your corporate due diligence relies strictly on lawful, authoritative public records rather than gray-market data brokers.</p>
       <h2>Understanding the Compliance Boundary</h2>
       <p>Sensitive sectors such as defense, critical minerals, and advanced semiconductors face restricted public disclosures. However, for standard commercial Know Your Business (KYB) vetting across consumer goods, electronics, textiles, and general machinery, China maintains a highly structured public corporate registry system.</p>
       <h2>Core Legal Data Dimensions for Buyer Due Diligence</h2>
