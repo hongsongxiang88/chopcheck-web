@@ -193,8 +193,13 @@ function HomeContent() {
             </div>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted">
-            {/* 🔥 已经删除了 Pricing 和 Sign in，只保留 Blog */}
-            <Link href="/blog" className="hover:text-foreground">Blog</Link>
+            {/* 🔥 Blog 按钮变得更显眼：使用了边框、text-chop、hover 背景 */}
+            <Link 
+              href="/blog" 
+              className="px-4 py-1.5 rounded-md border border-line text-chop font-medium hover:bg-chop/10 hover:border-chop/30 transition-all"
+            >
+              Blog
+            </Link>
           </div>
         </div>
       </header>
