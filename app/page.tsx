@@ -6,7 +6,7 @@ import SearchBar from '@/components/SearchBar';
 import CompanyList from '@/components/CompanyList';
 import UnlockModal from '@/components/UnlockModal';
 import Toast from '@/components/Toast';
-import PricingSection from '@/components/PricingSection'; // 🔥 新增引入
+import PricingSection from '@/components/PricingSection';
 import type { SearchResponse } from '@/lib/types';
 import Link from 'next/link';
 
@@ -29,7 +29,6 @@ function HomeContent() {
   const [userId, setUserId] = useState('');
   const resultsRef = useRef<HTMLDivElement>(null);
 
-  // 初始化用户 ID
   useEffect(() => {
     let uid = localStorage.getItem('chopcheck_uid');
     if (!uid) {
@@ -41,7 +40,6 @@ function HomeContent() {
     setUserId(uid);
   }, []);
 
-  // 监听 URL 参数，实现从博客页跳转后自动搜索
   useEffect(() => {
     const q = searchParams.get('q');
     if (q) {
@@ -53,7 +51,6 @@ function HomeContent() {
     }
   }, [searchParams]);
 
-  // 结果出现时自动平滑滚动
   useEffect(() => {
     if (result && resultsRef.current) {
       setTimeout(() => {
@@ -62,7 +59,6 @@ function HomeContent() {
     }
   }, [result]);
 
-  // 支付轮询监听
   useEffect(() => {
     if (pendingIndex === null && verifyingIndex === null) return;
     if (!userId) return;
@@ -197,9 +193,8 @@ function HomeContent() {
             </div>
           </div>
           <div className="flex items-center gap-5 text-sm text-muted">
-            <Link href="/pricing" className="hover:text-foreground">Pricing</Link>
+            {/* 🔥 已经删除了 Pricing 和 Sign in，只保留 Blog */}
             <Link href="/blog" className="hover:text-foreground">Blog</Link>
-            <a href="#" className="hover:text-foreground">Sign in</a>
           </div>
         </div>
       </header>
@@ -232,7 +227,6 @@ function HomeContent() {
             </div>
           </div>
 
-          {/* 🔥 核心修改：把原来的 View pricing 替换成 PricingSection 卡片 */}
           <div className="mt-10">
             <PricingSection userId={userId} />
           </div>
