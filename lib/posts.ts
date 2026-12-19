@@ -1,9 +1,15 @@
+export type PostCategory =
+  | 'practical-guide'
+  | 'investigation-method'
+  | 'industry-analysis';
+
 export type Post = {
   slug: string;
   title: string;
   description: string;
   date: string;
   tags: string[];
+  category: PostCategory;
   content: string;
 };
 
@@ -14,6 +20,7 @@ export const posts: Post[] = [
     description: 'Fraudsters rarely fail a public registry check because they use real shell companies. The strongest defense before wiring a deposit is recognizing behavioral red flags in the sales process.',
     date: '2026-12-02',
     tags: ['China supplier fraud prevention', 'behavioral red flags Chinese supplier', 'wire transfer scam China', 'China sourcing risk management'],
+    category: 'practical-guide',
     content: `
       <p>Most buyer guides focus on what to look up: company registration status, legal representative, court records. These checks are essential. But experienced fraudsters rarely get caught by a basic registry check—they simply register a legitimate-looking shell company specifically to pass that check. The actual trap is often sprung in how they communicate with you. If you still need a baseline of what to look up before any payment, start with <a href="/blog/seven-point-due-diligence-checklist-wiring-funds-china-2026">the 7-point due diligence checklist every buyer needs before wiring funds to China</a>.</p>
       <p>When you are about to wire thousands of dollars to an entity you have never met, you need to watch for behavioral red flags. These are the signs that the person on the other end is optimizing for a quick payout, not a long-term partnership.</p>
@@ -37,6 +44,7 @@ export const posts: Post[] = [
     description: 'A wire transfer leaves your bank in seconds and is nearly impossible to reverse. Here are the seven checks every buyer should complete before sending a deposit to a Chinese supplier.',
     date: '2026-12-01',
     tags: ['what to check before wiring deposit China supplier', 'China supplier bank account verification', 'verify Chinese supplier business license', 'China supplier due diligence before payment'],
+    category: 'practical-guide',
     content: `
       <p>Wiring a deposit to a new Chinese supplier is the single riskiest moment in a cross-border purchase. Once the funds leave your account, recovery is slow, expensive, and often unsuccessful. Product quality problems can be negotiated; a deposit sent to a fraudulent or insolvent entity usually cannot be recovered. If you want to understand the behavioral warning signs that accompany a fraudulent wire request, start with <a href="/blog/psychology-of-fraud-before-wiring-deposit-china">the psychology of a wire transfer and the five behavioral red flags before paying a Chinese supplier</a>.</p>
       <p>Before you release any money, run the supplier through this practical checklist. None of these steps requires a flight to China, and most can be completed in under an hour.</p>
@@ -64,6 +72,7 @@ export const posts: Post[] = [
     description: 'With UFLPA and EU CSDDD enforcement expanding into electronics, metals, and auto parts, verifying only your Tier-1 Chinese supplier leaves shipments exposed to customs detention.',
     date: '2026-11-17',
     tags: ['China supplier due diligence', 'UFLPA supply chain compliance audit China', 'sub-tier supplier verification in China', 'China corporate UBO background check'],
+    category: 'industry-analysis',
     content: `
       <p>In 2026, global trade compliance has shifted dramatically. Under the expanded enforcement of the Uyghur Forced Labor Prevention Act (UFLPA) by U.S. Customs and the European Union's Corporate Sustainability Due Diligence Directive (CSDDD), regulators are no longer looking solely at your direct Tier-1 supplier. CBP’s own <a href="https://www.cbp.gov/document/guidance/cbp-forced-labor-enforcement-operational-guidance-importers" target="_blank" rel="noopener noreferrer">operational guidance for importers</a> makes clear that supply chain tracing is now an expected part of due diligence.</p>
       <h2>The Hidden Trap of Sub-Tier Supply Chains</h2>
@@ -80,6 +89,7 @@ export const posts: Post[] = [
     description: 'China’s revised Company Law requires shareholders to pay in registered capital within five years, triggering a wave of capital reductions. Learn how to spot distressed suppliers.',
     date: '2026-11-16',
     tags: ['China company credit check', 'China new company law registered capital verification', 'paid-in capital vs subscribed capital China', 'how to check Chinese supplier financial stability'],
+    category: 'industry-analysis',
     content: `
       <p>For years, many Chinese trading companies and factories registered inflated capital figures—often 50 million or 100 million RMB—to appear financially powerhouse-strong to overseas buyers. Under China's fully implemented Company Law, shareholders must now fulfill their subscribed capital commitments within five years.</p>
       <h2>Why Suppliers Are Slashing Registered Capital</h2>
@@ -96,6 +106,7 @@ export const posts: Post[] = [
     description: 'Middlemen are now using AI-edited workshop videos and borrowed ISO certificates to pose as direct factories. Learn how data cross-checking and live audits expose them.',
     date: '2026-11-15',
     tags: ['China factory verification', 'how to verify if a Chinese supplier is a factory or trading company', 'live video factory audit China', 'avoid B2B supplier scams in China'],
+    category: 'investigation-method',
     content: `
       <p>Sourcing directly from a manufacturer in China saves margin and improves quality control. Knowing this, aggressive middlemen have upgraded their tactics. Today, buyers increasingly encounter "shadow factories"—trading companies using AI-edited drone footage, rented showroom offices, and borrowed ISO certificates to masquerade as large-scale production plants.</p>
       <h2>Why Platform Badges Are Not Enough</h2>
@@ -112,6 +123,7 @@ export const posts: Post[] = [
     description: 'With stricter data security rules in China, overseas companies must ensure their supplier background checks rely strictly on lawful, official public records.',
     date: '2026-11-14',
     tags: ['KYC in China', 'legal business verification in China', 'China enterprise credit information lookup', 'KYB compliance for Chinese suppliers'],
+    category: 'investigation-method',
     content: `
       <p>As China strengthens its Data Security Law and cross-border data transfer rules, international risk and compliance teams often ask whether conducting KYC in China or running background checks on local suppliers is still legal and safe. The answer is yes—provided your corporate due diligence relies strictly on lawful, authoritative public records rather than gray-market data brokers. For a deeper look at where public data stops and custom investigation begins, read <a href="/blog/why-me-boundary-of-public-data">the boundary of public data</a>.</p>
       <h2>Understanding the Compliance Boundary</h2>
@@ -128,6 +140,7 @@ export const posts: Post[] = [
     description: 'Marketing brochures lie, but mandatory government social security filings rarely do. Learn how one line item in a Chinese company’s annual report reveals its true scale.',
     date: '2026-11-13',
     tags: ['Chinese supplier verification', 'check Chinese company employee count', 'how to spot shell companies in China', 'China annual corporate report due diligence'],
+    category: 'investigation-method',
     content: `
       <p>When vetting a prospective supplier in China, sales representatives routinely send glossy PDF presentations boasting "200+ skilled technicians" and "15,000 square meters of workshop space." Yet when quality problems arise, buyers often discover the company is actually a three-person apartment operation. This is one of the core tricks behind <a href="/blog/shadow-factories-ai-deepfakes-china-b2b-verification">shadow factories and AI deepfakes</a>.</p>
       <h2>Why Social Security Data Is Difficult to Fake</h2>
@@ -144,6 +157,7 @@ export const posts: Post[] = [
     description: 'A supplier facing domestic lawsuits from raw material vendors or banks may use your deposit to pay off old debts. Here is what to look for in Chinese judicial records.',
     date: '2026-11-12',
     tags: ['China company litigation check', 'check Chinese supplier court records', 'China dishonest judgment debtor list', 'supplier contract dispute history China'],
+    category: 'practical-guide',
     content: `
       <p>One of the biggest financial risks in cross-border sourcing is not poor product quality—it is supplier insolvency. If your Chinese vendor is drowning in domestic debt, your 30% advance deposit can be immediately frozen by local courts or diverted to pay off angry local creditors instead of buying raw materials for your order.</p>
       <h2>Checking Judicial Health Before Paying</h2>
@@ -160,6 +174,7 @@ export const posts: Post[] = [
     description: 'Some dishonest exporters dissolve their old company after shipping defective goods and reopen under a nearly identical name. Learn how to trace affiliated entities.',
     date: '2026-11-11',
     tags: ['China supplier background check', 'Chinese supplier changed company name risk', 'affiliated companies check China', 'supplier quality dispute protection China'],
+    category: 'investigation-method',
     content: `
       <p>In Chinese business strategy, there is a classic stratagem known as "Jin Chan Tuo Qiao" (金蝉脱壳)—shedding one's shell like a cicada. In cross-border trade, unscrupulous suppliers use a modern version of this tactic to evade warranty claims, chargebacks, or defective product liabilities.</p>
       <h2>How the Shell Game Works</h2>
@@ -176,6 +191,7 @@ export const posts: Post[] = [
     description: 'With steep tariffs on Chinese imports, some suppliers offer Southeast Asian origin workarounds that expose importers to customs fines. Verify true manufacturing capacity first.',
     date: '2026-11-10',
     tags: ['supply chain due diligence China', 'prevent illegal transshipment China suppliers', 'country of origin verification audit China', 'customs tariff compliance check China'],
+    category: 'industry-analysis',
     content: `
       <p>To bypass steep U.S. and EU import tariffs, some suppliers pitch an enticing shortcut to overseas buyers: routing Chinese-made goods through Vietnam, Malaysia, or Thailand to obtain a local Certificate of Origin without performing substantial transformation.</p>
       <h2>The Severe Cost of Illegal Transshipment</h2>
@@ -192,6 +208,7 @@ export const posts: Post[] = [
     description: 'Not every supplier needs a three-day engineering audit, and not every order is safe with a basic license check. Match your due diligence depth to your transaction risk.',
     date: '2026-11-09',
     tags: ['China supplier audit', 'remote corporate background check China', 'on-site factory inspection vs due diligence', 'how to vet Chinese suppliers cost effectively'],
+    category: 'practical-guide',
     content: `
       <p>International buyers often fall into two extremes when vetting Chinese suppliers: either they spend nothing and trust a scanned business license, or they overspend thousands of dollars flying inspectors out for a small trial order. Effective risk management means matching your verification depth to your financial exposure.</p>
       <h2>Layer 1: Official Public Registry Check (Initial Vetting)</h2>
@@ -208,6 +225,7 @@ export const posts: Post[] = [
     description: 'Keep this 7-point verification checklist on your desk before releasing any wire transfer to a new Chinese supplier to eliminate fraud and supply chain surprises.',
     date: '2026-11-08',
     tags: ['China due diligence checklist', 'verify Chinese supplier bank account name', 'how to check Chinese business license authenticity', 'international buyer guide to China supplier vetting'],
+    category: 'practical-guide',
     content: `
       <p>In international trade, once a wire transfer leaves your bank account, recovering funds from a fraudulent or insolvent overseas supplier is notoriously difficult. Before releasing your next deposit, run every new Chinese supplier through this essential 7-point due diligence checklist. For the behavioral side of the same decision, read <a href="/blog/psychology-of-fraud-before-wiring-deposit-china">the psychology of a wire transfer</a>.</p>
       <h2>1. Confirm Active Legal Status and Beneficiary Match</h2>
@@ -226,6 +244,7 @@ export const posts: Post[] = [
     description: 'Understanding the limits of public registry data and when you need a custom China due diligence investigation.',
     date: '2026-11-05',
     tags: ['China business background check', 'ChopCheck China company search', 'custom China due diligence investigation', 'public registry data limitation China'],
+    category: 'investigation-method',
     content: `
       <p>If you have read the previous four articles, you probably understand one thing: after August 2026, Chinese supplier due diligence is no longer as simple as "find an agency to check it out." It has become work that requires distinguishing layers, understanding boundaries, and knowing what can and cannot be done.</p>
       <p>My work is built on a simple recognition: <strong>public data can answer many questions, but not all of them.</strong></p>
@@ -242,6 +261,7 @@ export const posts: Post[] = [
     description: 'Navigating the conflict between US UFLPA requirements and China blocking statutes when conducting supply chain due diligence.',
     date: '2026-11-04',
     tags: ['China US due diligence conflict', 'compliance conflict supply chain China', 'UFLPA China blocking statute', 'dual compliance China due diligence'],
+    category: 'industry-analysis',
     content: `
       <p>A fact often overlooked in most discussions is this: after the August countermeasures and Decree 834 are layered together, Western importers no longer face a "can I investigate" question. They face a "two legal systems are asking you to do opposite things" question.</p>
       <p>The U.S. side is clear: if you want to exclude risks related to Xinjiang supply chains, CBP expects you to provide detailed tracing evidence. The UFLPA Entity List reached 187 entities after adding 43 Chinese entities on July 31, 2026. The EU’s CSDDD and supply chain due diligence rules in Germany and France similarly require substantive review of supply chains.</p>
@@ -259,6 +279,7 @@ export const posts: Post[] = [
     description: 'How to verify Chinese supplier compliance and build alternative verification workflows after recent sanctions and regulatory changes.',
     date: '2026-11-03',
     tags: ['verify Chinese supplier compliance', 'alternative supplier verification after China sanctions', 'public registry check China company', 'due diligence without US auditors China'],
+    category: 'practical-guide',
     content: `
       <p>If you are a Western buyer preparing to wire a deposit to a Chinese supplier, your operational checklist needs updating after August 2026. Here are three things that remain effective and risk-controlled. If you have not yet read the underlying legal conflict, start with <a href="/blog/the-dual-compliance-dilemma">the dual compliance dilemma</a>.</p>
       <h2>First: Make public registry verification your default first step.</h2>
@@ -277,6 +298,7 @@ export const posts: Post[] = [
     description: 'Understanding the legal boundaries of supply chain due diligence in China under Decree 834 and how it affects cross-border data transfers.',
     date: '2026-11-02',
     tags: ['China supply chain security regulations', 'Decree 834 due diligence China', 'is supplier audit legal in China', 'China cross-border data transfer due diligence'],
+    category: 'industry-analysis',
     content: `
       <p>Before discussing the August countermeasures, you must understand an earlier rule. On April 7, 2026, China’s State Council Decree No. 834, <em>Regulations on the Security of Industrial and Supply Chains</em>, took effect. Article 13 is widely interpreted as "restricting supply chain due diligence," but the accurate description is this: it does not create a new prohibitive norm. Instead, it connects supply chain information collection activities to China’s existing data security and national security regulatory framework.</p>
       <p>In other words, <strong>legal due diligence in China has always been permitted</strong>. Illegal information collection—involving state secrets, important data, or unauthorized cross-border transfer of personal information—was also illegal before Decree 834. What Decree 834 did was explicitly bring the scenario of "supply chain due diligence" into the existing regulatory scope, giving enforcement a clearer basis.</p>
@@ -293,6 +315,7 @@ export const posts: Post[] = [
     description: 'On August 5, 2026, China’s MOFCOM added six U.S. entities to its countermeasure list. What does this mean for Western importers trying to verify Chinese suppliers?',
     date: '2026-11-01',
     tags: ['China due diligence sanctions', 'what happened to US supply chain auditors in China', 'can I still verify Chinese suppliers', 'China MOFCOM countermeasure list 2026'],
+    category: 'industry-analysis',
     content: `
       <p>On August 5, 2026, China’s Ministry of Commerce (MOFCOM) issued Order No. 2, adding six U.S. entities to its countermeasure list. The list includes Applied DNA Sciences, Stratum Reservoir, Altana Technologies, Responsible Business Alliance, Verite Group, and Human Rights in China. The measures are straightforward: Chinese organizations and individuals are prohibited from engaging in "relevant transactions, cooperation, and other activities" with these six entities. There is no asset freeze and no travel ban, but the term "relevant transactions" remains undefined.</p>
       <p>What does this mean for Western importers?</p>
@@ -311,6 +334,7 @@ export const posts: Post[] = [
     description: 'A practical guide to reading Chinese company registration data, operating status, and enforcement records before signing a contract.',
     date: '2026-10-14',
     tags: ['due diligence', 'china', 'risk'],
+    category: 'practical-guide',
     content: `
       <p>When you're about to sign with a Chinese supplier, the registration record is the first place to look. It tells you whether the company still legally exists, who controls it, and whether it has been penalized. For the full sequence of checks, see <a href="/blog/seven-point-due-diligence-checklist-wiring-funds-china-2026">the 7-point due diligence checklist every buyer needs before wiring funds</a>.</p>
       <h2>Start with operating status</h2>
