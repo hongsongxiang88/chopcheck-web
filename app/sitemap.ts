@@ -1,23 +1,77 @@
 import type { MetadataRoute } from 'next';
 import { posts } from '@/lib/posts';
+import { postsDe } from '@/lib/posts.de';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://duediligences.org';
+  const base = 'https://www.duediligences.org';
   const now = new Date();
 
-  const staticRoutes = ['', '/blog'].map((path) => ({
-    url: `${base}${path}`,
-    lastModified: now,
-    changeFrequency: 'weekly' as const,
-    priority: path === '' ? 1 : 0.8,
-  }));
+  const homeAlternates = {
+    languages: {
+      en: `${base}`,
+      de: `${base}/de`,
+    },
+  };
 
-  const postRoutes = posts.map((p) => ({
+  const staticRoutes: MetadataRoute.Sitemap = [
+    {
+      url: `${base}`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 1,
+      alternates: homeAlternates,
+    },
+    {
+      url: `${base}/de`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 1,
+      alternates: homeAlternates,
+    },
+    {
+      url: `${base}/blog`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+  ];
+
+  const enSlugs = new Set(posts.map((p) => p.slug));
+  const deSlugs = new Set(postsDe.map((p) => p.slug));
+
+  const postRoutes: MetadataRoute.Sitemap = posts.map((p) => ({
     url: `${base}/blog/${p.slug}`,
     lastModified: new Date(p.date),
-    changeFrequency: 'monthly' as const,
+    changeFrequency: 'monthly',
     priority: 0.7,
+    ...(deSlugs.has(p.slug)
+      ? {
+          alternates: {
+            languages: {
+              en: `${base}/blog/${p.slug}`,
+              de: `${base}/de/blog/${p.slug}`,
+            },
+          },
+        }
+      : {}),
   }));
 
-  return [...staticRoutes, ...postRoutes];
+  const dePostRoutes: MetadataRoute.Sitemap = postsDe.map((p) => ({
+    url: `${base}/de/blog/${p.slug}`,
+    lastModified: new Date(p.date),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    ...(enSlugs.has(p.slug)
+      ? {
+          alternates: {
+            languages: {
+              en: `${base}/blog/${p.slug}`,
+              de: `${base}/de/blog/${p.slug}`,
+            },
+          },
+        }
+      : {}),
+  }));
+
+  return [...staticRoutes, ...postRoutes, ...dePostRoutes];
 }

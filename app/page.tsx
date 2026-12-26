@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, useEffect, Suspense } from 'react';
+import { useRef, useState, useEffect, Suspense, useMemo } from 'react';
 import { useSearchParams } from 'next/navigation';
 import SearchBar from '@/components/SearchBar';
 import CompanyList from '@/components/CompanyList';
@@ -9,9 +9,35 @@ import Toast from '@/components/Toast';
 import PricingSection from '@/components/PricingSection';
 import type { SearchResponse } from '@/lib/types';
 import Link from 'next/link';
-import { posts } from '@/lib/posts';
+import { posts, type Post } from '@/lib/posts';
+import { postsDe } from '@/lib/posts.de';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
+import { copy, type Locale } from '@/lib/i18n';
 
-function HomeContent() {
+type LocalizedPost = Post & {
+  locale?: 'en' | 'de';
+  lang?: 'en' | 'de';
+};
+
+const CORE_CATEGORY_ORDER = [
+  'practical-guide',
+  'investigation-method',
+  'industry-analysis',
+] as const;
+
+function formatCategoryLabel(
+  key: string,
+  categoriesMap: Record<string, string> | undefined
+) {
+  if (categoriesMap && categoriesMap[key]) return categoriesMap[key];
+  return key
+    .split('-')
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(' ');
+}
+
+function HomeContent({ locale = 'en' }: { locale?: Locale }) {
+  const t = copy[locale];
   const searchParams = useSearchParams();
 
   const [keyword, setKeyword] = useState('');
@@ -48,10 +74,10 @@ function HomeContent() {
       setKeyword(q);
       setTimeout(() => {
         performSearch(q);
-        window.history.replaceState(null, '', '/');
+        window.history.replaceState(null, '', t.homePath);
       }, 100);
     }
-  }, [searchParams]);
+  }, [searchParams, t.homePath]);
 
   useEffect(() => {
     if (result && resultsRef.current) {
@@ -134,13 +160,13 @@ function HomeContent() {
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data?.error || '查询失败,请稍后重试');
+        setError(data?.error || t.errSearch);
         return;
       }
 
       setResult(data as SearchResponse);
     } catch {
-      setError('网络请求失败,请检查连接后重试');
+      setError(t.errNetwork);
     } finally {
       setLoading(false);
     }
@@ -157,7 +183,7 @@ function HomeContent() {
 
   function requestUnlock(index: number) {
     if (unlockedIndex === index || verifyingIndex === index) {
-      showToast('This report is already unlocked or being verified.');
+      showToast(t.toastAlready);
       return;
     }
     setPendingIndex(index);
@@ -168,7 +194,7 @@ function HomeContent() {
     const unlockedCompany = result?.companies[pendingIndex];
     setVerifyingIndex(pendingIndex);
     setPendingIndex(null);
-    showToast('Payment successful! Verifying...');
+    showToast(t.toastPaymentOk);
     setTimeout(() => {
       if (unlockedCompany) {
         const el = document.getElementById(
@@ -182,7 +208,7 @@ function HomeContent() {
   function handleVerifiedSuccess(index: number) {
     setUnlockedIndex(index);
     setVerifyingIndex(null);
-    showToast('Report unlocked successfully!');
+    showToast(t.toastUnlocked);
   }
 
   function handlePaymentCancel() {
@@ -195,15 +221,48 @@ function HomeContent() {
       ? result.companies[pendingIndex].credit_code
       : '';
 
-  const sortedPosts = [...posts].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-  );
+  // 先统一跳到 /blog/[slug]，避免未建 /de/blog/[slug] 导致 404；建好后再改回 '/de/blog'
+  const blogBasePath = locale === 'de' ? '/de/blog' : '/blog';
 
-  const categorySections = [
-    { key: 'practical-guide', label: 'Practical Guide' },
-    { key: 'investigation-method', label: 'Investigation Method' },
-    { key: 'industry-analysis', label: 'Industry Analysis' },
-  ] as const;
+  const categorySections = useMemo(() => {
+    const sourcePosts = locale === 'de' ? postsDe : posts;
+
+    const allPosts = (sourcePosts as LocalizedPost[]).map((post, idx) => ({
+      post,
+      idx,
+      ts: Date.parse(`${post.date}T00:00:00Z`) || 0,
+    }));
+
+    allPosts.sort((a, b) => b.ts - a.ts || a.idx - b.idx);
+
+    const grouped = new Map<string, LocalizedPost[]>();
+    for (const item of allPosts) {
+      const cat = item.post.category || 'uncategorized';
+      const arr = grouped.get(cat) ?? [];
+      arr.push(item.post);
+      grouped.set(cat, arr);
+    }
+
+    const orderedKeys = [
+      ...CORE_CATEGORY_ORDER.filter((k) => grouped.has(k)),
+      ...Array.from(grouped.keys()).filter(
+        (k) => !(CORE_CATEGORY_ORDER as readonly string[]).includes(k)
+      ),
+    ];
+
+    return orderedKeys.map((key) => {
+      const list = (grouped.get(key) ?? []).slice(0, 10);
+
+      return {
+        key,
+        label: formatCategoryLabel(
+          key,
+          t.categories as Record<string, string> | undefined
+        ),
+        posts: list,
+      };
+    });
+  }, [locale, t.categories]);
 
   return (
     <main className="flex min-h-screen flex-col">
@@ -214,15 +273,16 @@ function HomeContent() {
               Chop<span className="text-chop">Check</span>
             </div>
             <div className="mt-0.5 text-xs text-muted sm:text-[13px]">
-              Verify the company before you wire the deposit.
+              {t.tagline}
             </div>
           </div>
-          <div className="flex items-center gap-5 text-sm text-muted">
+          <div className="flex items-center gap-3 text-sm text-muted">
+            <LanguageSwitcher />
             <Link
-              href="/blog"
+              href={blogBasePath}
               className="px-4 py-1.5 rounded-md border border-line text-chop font-medium hover:bg-chop/10 hover:border-chop/30 transition-all"
             >
-              Blog
+              {t.blog}
             </Link>
           </div>
         </div>
@@ -231,30 +291,24 @@ function HomeContent() {
       <div className="mx-auto w-full max-w-3xl flex-1 px-6 sm:px-7">
         <section className="pb-8 pt-12 sm:pt-16 print:hidden">
           <h1 className="max-w-lg font-serif text-[28px] font-medium leading-tight text-paper sm:text-4xl">
-            Search a company name. See what&apos;s behind the chop.
+            {t.heroTitle}
           </h1>
 
           <div className="mt-4 max-w-xl text-sm text-muted sm:text-[15px] leading-relaxed">
-            <p className="mb-3">
-              Verify Chinese suppliers before you wire the deposit. We cross-check
-              publicly available Chinese business registry data to confirm:
-            </p>
+            <p className="mb-3">{t.heroIntro}</p>
             <ul className="space-y-1.5 ml-1">
               <li>
-                🏢 <strong className="text-paper font-semibold">Company Identity</strong>{' '}
-                — Check legal status, registration details, and ownership.
+                🏢 <strong className="text-paper font-semibold">{t.f1Title}</strong>{' '}
+                — {t.f1Desc}
               </li>
               <li>
-                ⚠️ <strong className="text-paper font-semibold">Risk Indicators</strong>{' '}
-                — Screen for publicly reported legal disputes, operational
-                abnormalities, and regulatory notices.
+                ⚠️ <strong className="text-paper font-semibold">{t.f2Title}</strong>{' '}
+                — {t.f2Desc}
               </li>
               <li>
                 📊{' '}
-                <strong className="text-paper font-semibold">
-                  Basic Business Information
-                </strong>{' '}
-                — Review publicly available registration and credit information.
+                <strong className="text-paper font-semibold">{t.f3Title}</strong>{' '}
+                — {t.f3Desc}
               </li>
             </ul>
           </div>
@@ -270,17 +324,15 @@ function HomeContent() {
 
           <div className="mt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm text-muted sm:text-[13px]">
             <div>
-              <p className="mb-1">
-                Search by English keyword, Chinese keyword, or Unified Social
-                Credit Code.
-              </p>
+              <p className="mb-1">{t.searchHint1}</p>
               <p>
-                Try a sample search like{' '}
-                <span className="text-paper">&quot;zijing&quot;</span> and get{' '}
+                {t.searchHint2Prefix}
+                <span className="text-paper">&quot;{t.sampleKeyword}&quot;</span>
+                {t.searchHint2Mid}
                 <strong className="text-paper font-semibold">
-                  3 free lookups a week
+                  {t.freeQuota}
                 </strong>
-                . No account needed.
+                {t.searchHint2Suffix}
               </p>
             </div>
           </div>
@@ -289,52 +341,41 @@ function HomeContent() {
             <PricingSection userId={userId} />
           </div>
 
-          {/* 红圈位置：按分类展示最新 10 篇博客文章 */}
+          {/* 按分类自动展示最新 10 篇博客文章（随语言自动切换） */}
           <section className="mt-16 border-t border-line pt-10 print:hidden">
             <h2 className="font-serif text-2xl font-medium text-paper">
-              Latest Guides &amp; Investigations
+              {t.guidesTitle}
             </h2>
-            <p className="mt-2 text-sm text-muted">
-              Practical due diligence checklists, verification methods, and
-              China supply chain risk analysis.
-            </p>
+            <p className="mt-2 text-sm text-muted">{t.guidesSubtitle}</p>
 
             <div className="mt-8 grid gap-8 sm:grid-cols-3">
-              {categorySections.map((section) => {
-                const list = sortedPosts
-                  .filter((post) => post.category === section.key)
-                  .slice(0, 10);
+              {categorySections.map((section) => (
+                <div
+                  key={section.key}
+                  className="rounded-xl border border-line bg-ink/40 p-5"
+                >
+                  <h3 className="font-serif text-lg font-semibold text-paper">
+                    {section.label}
+                  </h3>
 
-                return (
-                  <div
-                    key={section.key}
-                    className="rounded-xl border border-line bg-ink/40 p-5"
-                  >
-                    <h3 className="font-serif text-lg font-semibold text-paper">
-                      {section.label}
-                    </h3>
-
-                    {list.length > 0 ? (
-                      <ul className="mt-4 space-y-3">
-                        {list.map((post) => (
-                          <li key={post.slug} className="text-sm leading-snug">
-                            <Link
-                              href={`/blog/${post.slug}`}
-                              className="text-muted hover:text-chop transition-colors"
-                            >
-                              {post.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-4 text-sm text-muted">
-                        No posts in this category yet.
-                      </p>
-                    )}
-                  </div>
-                );
-              })}
+                  {section.posts.length > 0 ? (
+                    <ul className="mt-4 space-y-3">
+                      {section.posts.map((post) => (
+                        <li key={post.slug} className="text-sm leading-snug">
+                          <Link
+                            href={`${blogBasePath}/${post.slug}`}
+                            className="text-muted hover:text-chop transition-colors"
+                          >
+                            {post.title}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="mt-4 text-sm text-muted">{t.noPosts}</p>
+                  )}
+                </div>
+              ))}
             </div>
           </section>
 
@@ -353,11 +394,10 @@ function HomeContent() {
                 <div className="h-8 w-8 animate-spin rounded-full border-4 border-line border-t-chop"></div>
               </div>
               <h3 className="mt-6 text-lg font-medium text-paper">
-                Searching Registry...
+                {t.searchingTitle}
               </h3>
               <p className="mt-2 text-sm text-muted animate-pulse text-center max-w-sm">
-                We are cross-checking public databases. This usually takes 30-60
-                seconds. Please do not close this page.
+                {t.searchingDesc}
               </p>
             </div>
           )}
@@ -386,42 +426,39 @@ function HomeContent() {
               <div className="font-serif text-lg font-semibold text-paper">
                 Chop<span className="text-chop">Check</span>
               </div>
-              <p className="mt-2 max-w-xs leading-relaxed">
-                Professional cross-border due diligence. Verify Chinese companies
-                before you wire the deposit.
-              </p>
+              <p className="mt-2 max-w-xs leading-relaxed">{t.footerDesc}</p>
             </div>
             <div className="flex gap-12">
               <div className="flex flex-col gap-2.5">
-                <span className="font-semibold text-paper">Legal</span>
+                <span className="font-semibold text-paper">{t.legal}</span>
                 <Link href="/privacy" className="hover:text-foreground">
-                  Privacy Policy
+                  {t.privacy}
                 </Link>
                 <Link href="/terms" className="hover:text-foreground">
-                  Terms of Service
+                  {t.terms}
                 </Link>
                 <Link href="/refund" className="hover:text-foreground">
-                  Refund Policy
+                  {t.refund}
                 </Link>
               </div>
               <div className="flex flex-col gap-2.5">
-                <span className="font-semibold text-paper">Support</span>
+                <span className="font-semibold text-paper">{t.support}</span>
                 <Link href="/contact" className="hover:text-foreground">
-                  Contact Us
+                  {t.contact}
                 </Link>
                 <a
                   href="mailto:support@chopcheck.com"
                   className="hover:text-foreground"
                 >
-                  Email Support
+                  {t.emailSupport}
                 </a>
               </div>
             </div>
           </div>
           <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-line pt-6 text-[11px] sm:flex-row">
-            <p>© {new Date().getFullYear()} ChopCheck. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} ChopCheck. {t.rights}</p>
             <p>
-              Payments processed securely by{' '}
+              {t.paymentsBy}{' '}
               <a
                 href="https://paddle.com"
                 target="_blank"
@@ -449,10 +486,14 @@ function HomeContent() {
   );
 }
 
-export default function Home() {
+export function HomeView({ locale = 'en' }: { locale?: Locale }) {
   return (
     <Suspense fallback={<div className="min-h-screen bg-ink"></div>}>
-      <HomeContent />
+      <HomeContent locale={locale} />
     </Suspense>
   );
+}
+
+export default function Home() {
+  return <HomeView locale="en" />;
 }

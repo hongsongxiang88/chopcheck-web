@@ -76,7 +76,7 @@ Vercel 就是 Next.js 官方公司做的托管平台,你把代码推到 GitHub,�
 参数3：PADDLE_API_KEY 值你在 Paddle 后台 Developer Tools > Authentication 生成的 API Key（通常以 pdl_live_apikey_ 开头），这是你后端与 Paddle 服务器通信的“身份证”，Type 为 Secret
 参数4：NEXT_PUBLIC_PADDLE_CLIENT_TOKEN 值是你在 Paddle 后台生成的 Client-side token（以 live_ 开头），当用户在网页上点击“支付 $9.9”时，前端组件 UnlockModal.tsx 会读取这个 Token 来初始化 Paddle.js，并安全地弹出结账窗口。
 
-## Paddle 支付集成指南 (ChopCheck)
+## Paddle 支付集成指南 (ChopCheck 注意DNS域名信息还是在wordpress中)
 ```
 本项目使用 Paddle 作为全球支付与订阅管理网关。整体架构分为前端调起结账、后端验证 Webhook 并解锁、Upstash Redis 状态存储三个核心部分。
 📂 核心文件结构

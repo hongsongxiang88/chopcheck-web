@@ -1,4 +1,4 @@
-import { GoogleAnalytics } from '@next/third-parties/google'
+import { GoogleAnalytics } from '@next/third-parties/google';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
 import './globals.css';
@@ -29,8 +29,16 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.duediligences.org'),
   title: 'ChopCheck — Supplier Verification',
   description: 'Verify the company before you wire the deposit.',
+  alternates: {
+    canonical: 'https://www.duediligences.org/',
+    languages: {
+      en: 'https://www.duediligences.org/',
+      de: 'https://www.duediligences.org/de',
+    },
+  },
 };
 
 export default function RootLayout({
