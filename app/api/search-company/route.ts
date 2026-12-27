@@ -5,12 +5,16 @@ const ALIYUN_SEARCH_URL =
   process.env.ALIYUN_SEARCH_URL ||
   'https://duedilicesearch-vhrxmciukl.cn-hangzhou.fcapp.run/api/v1/search-company';
 
+type SearchLang = 'en' | 'de';
+
 export async function POST(req: NextRequest) {
   let keyword = '';
+  let lang: SearchLang = 'en';
 
   try {
     const body = await req.json();
     keyword = (body?.company_keyword ?? '').toString().trim();
+    lang = body?.lang === 'de' ? 'de' : 'en';
   } catch {
     return NextResponse.json({ error: '请求格式不正确' }, { status: 400 });
   }
@@ -27,7 +31,10 @@ export async function POST(req: NextRequest) {
         // 阿里云FC测试脚本里带了这个头,保留以避免网关侧的时间戳校验问题
         Date: new Date().toUTCString(),
       },
-      body: JSON.stringify({ company_keyword: keyword }),
+      body: JSON.stringify({
+        company_keyword: keyword,
+        lang,
+      }),
       // FC 冷启动可能较慢,给足超时时间;当前 Node 版本原生支持 AbortSignal.timeout
       signal: AbortSignal.timeout(25_000),
       cache: 'no-store',
@@ -66,4 +73,4 @@ export async function POST(req: NextRequest) {
       { status: 502 },
     );
   }
-}
+} 
