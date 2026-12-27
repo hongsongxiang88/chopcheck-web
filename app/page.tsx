@@ -155,7 +155,10 @@ function HomeContent({ locale = 'en' }: { locale?: Locale }) {
       const res = await fetch('/api/search-company', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ company_keyword: searchKeyword }),
+        body: JSON.stringify({
+          company_keyword: searchKeyword,
+          lang: locale,
+        }),
       });
       const data = await res.json();
 
@@ -221,7 +224,6 @@ function HomeContent({ locale = 'en' }: { locale?: Locale }) {
       ? result.companies[pendingIndex].credit_code
       : '';
 
-  // 先统一跳到 /blog/[slug]，避免未建 /de/blog/[slug] 导致 404；建好后再改回 '/de/blog'
   const blogBasePath = locale === 'de' ? '/de/blog' : '/blog';
 
   const categorySections = useMemo(() => {
@@ -319,6 +321,7 @@ function HomeContent({ locale = 'en' }: { locale?: Locale }) {
               onChange={setKeyword}
               onSubmit={runSearch}
               loading={loading}
+              locale={locale}
             />
           </div>
 
@@ -414,6 +417,7 @@ function HomeContent({ locale = 'en' }: { locale?: Locale }) {
               onUnlock={requestUnlock}
               onVerifiedSuccess={handleVerifiedSuccess}
               userId={userId}
+              locale={locale}
             />
           )}
         </div>
