@@ -6,13 +6,33 @@ import { useState, useEffect } from 'react';
 
 function statusStyle(status: string) {
   const s = status.toLowerCase();
-  if (status.includes('存续') || status.includes('在业') || s.includes('active') || s.includes('operational')) {
+  if (
+    status.includes('存续') ||
+    status.includes('在业') ||
+    s.includes('active') ||
+    s.includes('operational') ||
+    s.includes('aktiv')
+  ) {
     return 'border-jade-dim text-jade';
   }
-  if (status.includes('异常') || status.includes('警示') || s.includes('warning') || s.includes('abnormal')) {
+  if (
+    status.includes('异常') ||
+    status.includes('警示') ||
+    s.includes('warning') ||
+    s.includes('abnormal') ||
+    s.includes('auffällig')
+  ) {
     return 'border-amber text-amber';
   }
-  if (status.includes('吊销') || status.includes('注销') || s.includes('revoked') || s.includes('deregistered') || s.includes('dissolved')) {
+  if (
+    status.includes('吊销') ||
+    status.includes('注销') ||
+    s.includes('revoked') ||
+    s.includes('deregistered') ||
+    s.includes('dissolved') ||
+    s.includes('gelöscht') ||
+    s.includes('widerrufen')
+  ) {
     return 'border-chop-dim text-chop';
   }
   return 'border-line text-muted';
@@ -25,10 +45,11 @@ type Props = {
   selectedIndex: number | null;
   onSelect: (index: number) => void;
   unlockedIndex: number | null;
-  verifyingIndex: number | null; // 新增
+  verifyingIndex: number | null;
   onUnlock: (index: number) => void;
-  onVerifiedSuccess: (index: number) => void; // 新增
+  onVerifiedSuccess: (index: number) => void;
   userId: string;
+  locale?: 'en' | 'de';
 };
 
 export default function CompanyList({
@@ -42,7 +63,9 @@ export default function CompanyList({
   onUnlock,
   onVerifiedSuccess,
   userId,
+  locale = 'en',
 }: Props) {
+  const isDe = locale === 'de';
   const [loadingReportIndex, setLoadingReportIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -60,8 +83,17 @@ export default function CompanyList({
   if (companies.length === 0) {
     return (
       <section className="mt-9 border-t border-line pt-6 text-sm text-muted">
-        No matching companies found for &quot;{originalKeyword}&quot;. Try a broader keyword —
-        e.g. a brand name instead of a full company name.
+        {isDe ? (
+          <>
+            Keine passenden Unternehmen für &quot;{originalKeyword}&quot; gefunden. Bitte prüfen Sie
+            die USCI-Nummer oder versuchen Sie einen chinesischen Firmennamen.
+          </>
+        ) : (
+          <>
+            No matching companies found for &quot;{originalKeyword}&quot;. Try a broader keyword —
+            e.g. a brand name instead of a full company name.
+          </>
+        )}
       </section>
     );
   }
@@ -70,7 +102,9 @@ export default function CompanyList({
     <section className="mt-9">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-2.5 text-[11px] uppercase tracking-wide text-muted">
         <span className="flex items-center gap-2">
-          {companies.length} companies matched
+          {isDe
+            ? `${companies.length} Unternehmen gefunden`
+            : `${companies.length} companies matched`}
           <span className="hidden sm:inline-block h-3 w-3 animate-spin rounded-full border border-line border-t-chop"></span>
         </span>
         <span className="normal-case text-muted">
@@ -82,7 +116,16 @@ export default function CompanyList({
         {companies.map((company, i) => {
           const selected = selectedIndex === i;
           const rowId = `company-row-${company.credit_code || i}`;
-          
+          const primaryName = isDe
+            ? company.name_de || company.name || '-'
+            : company.name_en || company.name || '-';
+          const legalLatin = isDe
+            ? company.legal_person_de || '-'
+            : company.legal_person_en || '-';
+          const displayStatus = isDe
+            ? company.status_de || company.status
+            : company.status;
+
           return (
             <div
               id={rowId}
@@ -97,9 +140,9 @@ export default function CompanyList({
                   selected ? 'bg-chop/[0.08]' : ''
                 }`}
               >
-                {/* 🔥 英文大字，中文小字 */}
+                {/* 🔥 德语/英文大字，中文小字 */}
                 <div className="text-[15px] font-medium leading-snug text-foreground">
-                  {company.name_en || '-'}
+                  {primaryName}
                 </div>
                 <div className="text-[13px] text-muted mt-0.5">
                   {company.name || '-'}
@@ -107,18 +150,18 @@ export default function CompanyList({
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
                   <span className="text-muted">
-                    Legal Person (EN):{' '}
-                    <span className="text-foreground">{company.legal_person_en || '-'}</span>
+                    {isDe ? 'Geschäftsführer (Lat.):' : 'Legal Person (EN):'}{' '}
+                    <span className="text-foreground">{legalLatin}</span>
                   </span>
 
                   <span
-                    className={`w-fit whitespace-nowrap border px-2 py-0.5 text-[11px] ${statusStyle(company.status)}`}
+                    className={`w-fit whitespace-nowrap border px-2 py-0.5 text-[11px] ${statusStyle(displayStatus)}`}
                   >
-                    {company.status}
+                    {displayStatus}
                   </span>
 
                   <span className="font-mono text-muted">
-                    Established: {company.establish_date || '-'}
+                    {isDe ? 'Gegründet:' : 'Established:'} {company.establish_date || '-'}
                   </span>
 
                   <span className="font-mono text-muted">
@@ -128,7 +171,9 @@ export default function CompanyList({
 
                 {/* 🔥 移除了重复的中文名称，只保留法人 */}
                 <div className="flex flex-wrap items-center gap-x-4 text-xs text-muted/80">
-                  <span>法人: {company.legal_person || '-'}</span>
+                  <span>
+                    {isDe ? 'Gesetzlicher Vertreter:' : '法人:'} {company.legal_person || '-'}
+                  </span>
                 </div>
               </div>
 
@@ -138,7 +183,9 @@ export default function CompanyList({
                     <div className="flex flex-col items-center justify-center py-12">
                       <div className="h-6 w-6 animate-spin rounded-full border-2 border-line border-t-chop"></div>
                       <p className="mt-4 text-xs text-muted animate-pulse">
-                        Analyzing company data & generating report...
+                        {isDe
+                          ? 'Unternehmensdaten werden analysiert und Bericht erstellt...'
+                          : 'Analyzing company data & generating report...'}
                       </p>
                     </div>
                   ) : (
@@ -146,9 +193,9 @@ export default function CompanyList({
                       company={company}
                       userId={userId}
                       unlocked={unlockedIndex === i}
-                      verifying={verifyingIndex === i} // 传递验证状态
+                      verifying={verifyingIndex === i}
                       onUnlock={() => onUnlock(i)}
-                      onVerifiedSuccess={() => onVerifiedSuccess(i)} // 传递成功回调
+                      onVerifiedSuccess={() => onVerifiedSuccess(i)}
                     />
                   )}
                 </div>

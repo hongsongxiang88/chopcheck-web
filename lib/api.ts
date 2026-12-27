@@ -1,7 +1,6 @@
 // lib/api.ts
-import type { Company } from '@/lib/types';
+import type { Company, SearchLocale, SearchResponse } from '@/lib/types';
 
-// lib/api.ts（在原有基础上追加）
 export type CheckLimitResult = {
   canView: boolean;
   isPaidView: boolean;
@@ -23,16 +22,41 @@ export async function checkViewLimit(userId: string, companyId: string): Promise
   return data as CheckLimitResult;
 }
 
-/** 付款后解锁本次查看 
-export async function unlockReport(userId: string, companyId: string) {
-  const res = await fetch('/api/unlock', {
+/**
+ * 搜索企业列表（通过 Next.js API 代理转发到阿里云 FC）
+ * - lang='de' 时后端仅支持统一社会信用代码/注册号或中文关键词
+ */
+export async function searchCompanies(
+  keyword: string,
+  lang: SearchLocale = 'en'
+): Promise<SearchResponse> {
+  const trimmed = keyword.trim();
+  if (!trimmed) {
+    throw new Error(
+      lang === 'de'
+        ? 'Bitte geben Sie eine USCI-Nummer oder einen chinesischen Firmennamen ein.'
+        : 'Please enter a company keyword or credit code.'
+    );
+  }
+
+  const res = await fetch('/api/search-company', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ userId, companyId }),
+    body: JSON.stringify({
+      company_keyword: trimmed,
+      lang,
+    }),
   });
-  if (!res.ok) throw new Error('Unlock failed');
-  return res.json();
-}*/
+
+  if (!res.ok) {
+    const errorData = await res.json().catch(() => ({}));
+    throw new Error(
+      errorData.detail || errorData.error || `Search failed: ${res.statusText}`
+    );
+  }
+
+  return (await res.json()) as SearchResponse;
+}
 
 /**
  * 根据统一社会信用代码获取尽调报告数据
@@ -43,7 +67,6 @@ export async function fetchDueDiligenceReport(creditCode: string) {
     throw new Error('Credit code is required');
   }
 
-  // 请求本地代理
   const response = await fetch(`/api/due-diligence?credit_code=${encodeURIComponent(creditCode)}`, {
     method: 'GET',
     headers: {
@@ -58,3 +81,5 @@ export async function fetchDueDiligenceReport(creditCode: string) {
 
   return await response.json();
 }
+
+export type { Company };
