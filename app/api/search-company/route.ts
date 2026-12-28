@@ -24,6 +24,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    console.log('FORWARD_TO_FC:', { url: ALIYUN_SEARCH_URL, keyword, lang });
     const upstream = await fetch(ALIYUN_SEARCH_URL, {
       method: 'POST',
       headers: {
