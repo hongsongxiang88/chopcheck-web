@@ -62,17 +62,25 @@ export async function searchCompanies(
  * 根据统一社会信用代码获取尽调报告数据
  * 注意：这里请求的是 Next.js 自己的 API 代理路由，而不是直接请求阿里云 FC
  */
-export async function fetchDueDiligenceReport(creditCode: string) {
+export async function fetchDueDiligenceReport(
+  creditCode: string,
+  lang: SearchLocale = 'en'
+) {
   if (!creditCode) {
     throw new Error('Credit code is required');
   }
 
-  const response = await fetch(`/api/due-diligence?credit_code=${encodeURIComponent(creditCode)}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-  });
+  const normalizedLang = lang === 'de' ? 'de' : 'en';
+  const response = await fetch(
+    `/api/due-diligence?credit_code=${encodeURIComponent(creditCode)}&lang=${normalizedLang}`,
+    {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      cache: 'no-store',
+    }
+  );
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));

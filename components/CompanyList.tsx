@@ -192,6 +192,7 @@ export default function CompanyList({
                     <ReportPanel
                       company={company}
                       userId={userId}
+                      locale={locale}
                       unlocked={unlockedIndex === i}
                       verifying={verifyingIndex === i}
                       onUnlock={() => onUnlock(i)}
