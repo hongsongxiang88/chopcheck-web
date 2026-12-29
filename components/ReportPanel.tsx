@@ -464,9 +464,13 @@ export default function ReportPanel({
               {isDe ? 'Wird geladen…' : 'Loading…'}
             </span>
           ) : masked ? (
-            <span className="text-chop font-semibold text-xs border border-chop/30 bg-chop/10 px-2 py-0.5 rounded">
+            <button
+              type="button"
+              onClick={onUnlock}
+              className="cursor-pointer text-chop font-semibold text-xs border border-chop/30 bg-chop/10 px-2 py-0.5 rounded hover:bg-chop/20 transition-colors"
+            >
               {isDe ? '🔒 Zum Anzeigen freischalten' : '🔒 Unlock to view'}
-            </span>
+            </button>
           ) : (
             <>
               {value}
@@ -629,207 +633,14 @@ export default function ReportPanel({
               {CAPITAL_FIELDS.map(renderRow)}
               {COMPLIANCE_FIELDS.map(renderRow)}
             </div>
-
-            {/* 🔥 三张服务卡片 */}
-            <div className="mt-12 mb-6">
-              <div className="text-center mb-8">
-                <h2 className="font-serif text-2xl font-medium text-paper mb-2">
-                  {isDe ? 'Due Diligence erweitern' : 'Upgrade Your Due Diligence'}
-                </h2>
-                <p className="text-[13px] text-muted max-w-2xl mx-auto">
-                  {isDe
-                    ? 'Wählen Sie den passenden Prüfungsgrad – von Registerabfragen bis zur Vor-Ort-Inspektion.'
-                    : 'Choose the level of verification you need. From basic registry checks to on-site physical inspections.'}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                {/* 1. 基础尽调报告 */}
-                <div className="bg-panel rounded-lg p-5 border border-line hover:border-jade/50 transition-colors flex flex-col">
-                  <div className="mb-4">
-                    <h3 className="text-base font-bold text-paper mb-1">
-                      {isDe ? 'Basis-Due-Diligence' : 'Basic Due Diligence'}
-                    </h3>
-                    <p className="text-xs text-muted h-8">
-                      {isDe
-                        ? 'Tiefgehende Hintergrundprüfung auf Basis öffentlicher Registerdaten.'
-                        : 'Deep background check based on public registry data.'}
-                    </p>
-                  </div>
-                  <div className="text-3xl font-extrabold text-paper mb-5">
-                    $9.9{' '}
-                    <span className="text-xs font-normal text-muted">
-                      {isDe ? '/ Bericht' : '/ report'}
-                    </span>
-                  </div>
-                  <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
-                    <li className="flex items-start">
-                      <span className="text-jade mr-2">✔</span>
-                      {isDe ? 'Unternehmensidentität & Rechtsstatus' : 'Company Identity & Legal Status'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-jade mr-2">✔</span>
-                      {isDe ? 'Steuerbonität & Sozialversicherung' : 'Tax Rating & Social Security Count'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-jade mr-2">✔</span>
-                      {isDe ? 'Risikoindikatoren (Schuldner, Strafen)' : 'Risk Indicators (Dishonest, Penalties)'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-jade mr-2">✔</span>
-                      {isDe ? 'Historische Zwangsvollstreckungen' : 'Historical Court Enforcement'}
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <button
-                      onClick={() => handleOpenPayment('basic')}
-                      className="w-full py-2.5 bg-[#2A2D31] hover:bg-[#32363B] text-paper text-sm font-semibold rounded transition-colors mb-3"
-                    >
-                      {unlocked
-                        ? isDe
-                          ? 'Bericht freigeschaltet'
-                          : 'Report Unlocked'
-                        : isDe
-                          ? 'Bericht freischalten (9,9 $)'
-                          : 'Unlock Report ($9.9)'}
-                    </button>
-                    <a
-                      href="/sample_oracle.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-center text-xs text-jade hover:underline"
-                    >
-                      {isDe ? 'Muster-PDF ansehen (Oracle)' : 'View Sample PDF (Oracle)'}
-                    </a>
-                  </div>
-                </div>
-
-                {/* 2. 供应链轻验证 */}
-                <div className="bg-panel rounded-lg p-5 border border-blue-500/30 relative flex flex-col transform hover:-translate-y-1 transition-transform">
-                  <div className="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg rounded-tr-lg">
-                    {isDe ? 'BELIEBT' : 'POPULAR'}
-                  </div>
-                  <div className="mb-4">
-                    <h3 className="text-base font-bold text-paper mb-1">
-                      {isDe ? 'Lieferketten-Kurzprüfung' : 'Supply Chain Light Verification'}
-                    </h3>
-                    <p className="text-xs text-muted h-8">
-                      {isDe
-                        ? 'Physische Vor-Ort-Prüfung zur Bestätigung des Lieferanten.'
-                        : 'On-site physical check to prove the supplier exists.'}
-                    </p>
-                  </div>
-                  <div className="text-3xl font-extrabold text-paper mb-5">
-                    $500{' '}
-                    <span className="text-xs font-normal text-muted">
-                      {isDe ? '/ Besuch' : '/ visit'}
-                    </span>
-                  </div>
-                  <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
-                    <li className="flex items-start">
-                      <span className="text-blue-400 mr-2">📍</span>
-                      <span>
-                        <strong>{isDe ? 'GPS-Standort' : 'GPS Geolocation'}</strong>{' '}
-                        {isDe ? '& Street-View-Abgleich' : '& Street View Match'}
-                      </span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-blue-400 mr-2">📸</span>
-                      <span>
-                        <strong>{isDe ? 'Fotos:' : 'Photos:'}</strong>{' '}
-                        {isDe ? 'Werkstor, Halle' : 'Factory Gate, Workshop'}
-                      </span>
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-blue-400 mr-2">🏢</span>
-                      {isDe ? 'Gewerbeschein vor Ort prüfen' : 'Verify Business License on Wall'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-blue-400 mr-2">👥</span>
-                      {isDe ? 'Schätzung der Mitarbeiterzahl' : 'Employee Headcount Estimation'}
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <button
-                      onClick={() => handleOpenPayment('site_visit')}
-                      className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded transition-colors shadow-lg shadow-blue-500/20 mb-3"
-                    >
-                      {isDe ? 'Prüfung buchen (500 $)' : 'Book Verification ($500)'}
-                    </button>
-                    <a
-                      href="/sample_site_visit.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-center text-xs text-blue-400 hover:underline"
-                    >
-                      {isDe ? 'Muster-PDF ansehen' : 'View Sample PDF'}
-                    </a>
-                  </div>
-                </div>
-
-                {/* 3. 出货前检验 PSI */}
-                <div className="bg-panel rounded-lg p-5 border border-line hover:border-emerald-500/50 transition-colors flex flex-col">
-                  <div className="mb-4">
-                    <h3 className="text-base font-bold text-paper mb-1">
-                      {isDe ? 'Wareneingangs- / Versandprüfung' : 'Pre-Shipment Inspection'}
-                    </h3>
-                    <p className="text-xs text-muted h-8">
-                      {isDe
-                        ? 'Qualitätskontrolle vor Zahlung der Restsumme.'
-                        : 'Quality control before you pay the balance.'}
-                    </p>
-                  </div>
-                  <div className="text-3xl font-extrabold text-paper mb-5">
-                    $500{' '}
-                    <span className="text-xs font-normal text-muted">
-                      {isDe ? '/ Charge' : '/ batch'}
-                    </span>
-                  </div>
-                  <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
-                    <li className="flex items-start">
-                      <span className="text-emerald-400 mr-2">🔢</span>
-                      {isDe ? 'Mengenprüfung' : 'Quantity Verification'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-emerald-400 mr-2">👁️</span>
-                      {isDe ? 'Sichtprüfung (Optik, Etiketten)' : 'Visual Check (Appearance, Labels)'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-emerald-400 mr-2">🛠️</span>
-                      {isDe ? 'Funktionstest (AQL 2.5)' : 'Function Test (AQL 2.5 Standard)'}
-                    </li>
-                    <li className="flex items-start">
-                      <span className="text-emerald-400 mr-2">📦</span>
-                      {isDe ? 'Verpackung & Versandmarken' : 'Packaging & Shipping Marks Check'}
-                    </li>
-                  </ul>
-                  <div className="mt-auto">
-                    <button
-                      onClick={() => handleOpenPayment('psi')}
-                      className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded transition-colors mb-3"
-                    >
-                      {isDe ? 'Inspektion buchen (500 $)' : 'Book Inspection ($500)'}
-                    </button>
-                    <a
-                      href="/sample_psi.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block text-center text-xs text-emerald-400 hover:underline"
-                    >
-                      {isDe ? 'Muster-PDF ansehen' : 'View Sample PDF'}
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
           </>
         )}
       </div>
 
-      {/* 底部操作栏 */}
+      {/* 操作栏：位于明细表格正下方、三张服务卡片上方 */}
       {!needPay && !verifying && report && (
         !unlocked ? (
-          <div className="mt-4 flex flex-col items-start gap-4 border border-chop-dim bg-gradient-to-b from-chop/[0.08] to-chop/[0.02] px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 print:hidden flex flex-col items-start gap-4 border border-chop-dim bg-gradient-to-b from-chop/[0.08] to-chop/[0.02] px-6 py-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-sm text-[13px] leading-relaxed text-muted">
               <strong className="font-semibold text-foreground">
                 {isDe ? 'Vollständiger Bericht — 9,9 $.' : 'Full report — $9.9.'}
@@ -853,7 +664,7 @@ export default function ReportPanel({
             </button>
           </div>
         ) : (
-          <div className="mt-4 flex flex-col items-start gap-4 border border-jade-dim bg-jade/[0.08] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 print:hidden flex flex-col items-start gap-4 border border-jade-dim bg-jade/[0.08] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-[13px] text-jade">
               {isDe
                 ? 'Bericht freigeschaltet · im Suchverlauf gespeichert'
@@ -867,6 +678,201 @@ export default function ReportPanel({
             </button>
           </div>
         )
+      )}
+
+      {/* 🔥 三张服务卡片：移至操作栏下方，并隐藏于打印视图 */}
+      {(!needPay || unlocked) && !verifying && report && (
+        <div className="mt-12 mb-6 print:hidden">
+          <div className="text-center mb-8">
+            <h2 className="font-serif text-2xl font-medium text-paper mb-2">
+              {isDe ? 'Due Diligence erweitern' : 'Upgrade Your Due Diligence'}
+            </h2>
+            <p className="text-[13px] text-muted max-w-2xl mx-auto">
+              {isDe
+                ? 'Wählen Sie den passenden Prüfungsgrad – von Registerabfragen bis zur Vor-Ort-Inspektion.'
+                : 'Choose the level of verification you need. From basic registry checks to on-site physical inspections.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {/* 1. 基础尽调报告 */}
+            <div className="bg-panel rounded-lg p-5 border border-line hover:border-jade/50 transition-colors flex flex-col">
+              <div className="mb-4">
+                <h3 className="text-base font-bold text-paper mb-1">
+                  {isDe ? 'Basis-Due-Diligence' : 'Basic Due Diligence'}
+                </h3>
+                <p className="text-xs text-muted h-8">
+                  {isDe
+                    ? 'Tiefgehende Hintergrundprüfung auf Basis öffentlicher Registerdaten.'
+                    : 'Deep background check based on public registry data.'}
+                </p>
+              </div>
+              <div className="text-3xl font-extrabold text-paper mb-5">
+                $9.9{' '}
+                <span className="text-xs font-normal text-muted">
+                  {isDe ? '/ Bericht' : '/ report'}
+                </span>
+              </div>
+              <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
+                <li className="flex items-start">
+                  <span className="text-jade mr-2">✔</span>
+                  {isDe ? 'Unternehmensidentität & Rechtsstatus' : 'Company Identity & Legal Status'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-jade mr-2">✔</span>
+                  {isDe ? 'Steuerbonität & Sozialversicherung' : 'Tax Rating & Social Security Count'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-jade mr-2">✔</span>
+                  {isDe ? 'Risikoindikatoren (Schuldner, Strafen)' : 'Risk Indicators (Dishonest, Penalties)'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-jade mr-2">✔</span>
+                  {isDe ? 'Historische Zwangsvollstreckungen' : 'Historical Court Enforcement'}
+                </li>
+              </ul>
+              <div className="mt-auto">
+                <button
+                  onClick={() => handleOpenPayment('basic')}
+                  className="w-full py-2.5 bg-[#2A2D31] hover:bg-[#32363B] text-paper text-sm font-semibold rounded transition-colors mb-3"
+                >
+                  {unlocked
+                    ? isDe
+                      ? 'Bericht freigeschaltet'
+                      : 'Report Unlocked'
+                    : isDe
+                      ? 'Bericht freischalten (9,9 $)'
+                      : 'Unlock Report ($9.9)'}
+                </button>
+                <a
+                  href="/sample_oracle.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-center text-xs text-jade hover:underline"
+                >
+                  {isDe ? 'Muster-PDF ansehen (Oracle)' : 'View Sample PDF (Oracle)'}
+                </a>
+              </div>
+            </div>
+
+            {/* 2. 供应链轻验证 */}
+            <div className="bg-panel rounded-lg p-5 border border-blue-500/30 relative flex flex-col transform hover:-translate-y-1 transition-transform">
+              <div className="absolute top-0 right-0 bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg rounded-tr-lg">
+                {isDe ? 'BELIEBT' : 'POPULAR'}
+              </div>
+              <div className="mb-4">
+                <h3 className="text-base font-bold text-paper mb-1">
+                  {isDe ? 'Lieferketten-Kurzprüfung' : 'Supply Chain Light Verification'}
+                </h3>
+                <p className="text-xs text-muted h-8">
+                  {isDe
+                    ? 'Physische Vor-Ort-Prüfung zur Bestätigung des Lieferanten.'
+                    : 'On-site physical check to prove the supplier exists.'}
+                </p>
+              </div>
+              <div className="text-3xl font-extrabold text-paper mb-5">
+                $500{' '}
+                <span className="text-xs font-normal text-muted">
+                  {isDe ? '/ Besuch' : '/ visit'}
+                </span>
+              </div>
+              <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
+                <li className="flex items-start">
+                  <span className="text-blue-400 mr-2">📍</span>
+                  <span>
+                    <strong>{isDe ? 'GPS-Standort' : 'GPS Geolocation'}</strong>{' '}
+                    {isDe ? '& Street-View-Abgleich' : '& Street View Match'}
+                  </span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-400 mr-2">📸</span>
+                  <span>
+                    <strong>{isDe ? 'Fotos:' : 'Photos:'}</strong>{' '}
+                    {isDe ? 'Werkstor, Halle' : 'Factory Gate, Workshop'}
+                  </span>
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-400 mr-2">🏢</span>
+                  {isDe ? 'Gewerbeschein vor Ort prüfen' : 'Verify Business License on Wall'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-blue-400 mr-2">👥</span>
+                  {isDe ? 'Schätzung der Mitarbeiterzahl' : 'Employee Headcount Estimation'}
+                </li>
+              </ul>
+              <div className="mt-auto">
+                <button
+                  onClick={() => handleOpenPayment('site_visit')}
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded transition-colors shadow-lg shadow-blue-500/20 mb-3"
+                >
+                  {isDe ? 'Prüfung buchen (500 $)' : 'Book Verification ($500)'}
+                </button>
+                <a
+                  href="/sample_site_visit.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-center text-xs text-blue-400 hover:underline"
+                >
+                  {isDe ? 'Muster-PDF ansehen' : 'View Sample PDF'}
+                </a>
+              </div>
+            </div>
+
+            {/* 3. 出货前检验 PSI */}
+            <div className="bg-panel rounded-lg p-5 border border-line hover:border-emerald-500/50 transition-colors flex flex-col">
+              <div className="mb-4">
+                <h3 className="text-base font-bold text-paper mb-1">
+                  {isDe ? 'Wareneingangs- / Versandprüfung' : 'Pre-Shipment Inspection'}
+                </h3>
+                <p className="text-xs text-muted h-8">
+                  {isDe
+                    ? 'Qualitätskontrolle vor Zahlung der Restsumme.'
+                    : 'Quality control before you pay the balance.'}
+                </p>
+              </div>
+              <div className="text-3xl font-extrabold text-paper mb-5">
+                $500{' '}
+                <span className="text-xs font-normal text-muted">
+                  {isDe ? '/ Charge' : '/ batch'}
+                </span>
+              </div>
+              <ul className="space-y-2.5 mb-6 flex-1 text-xs text-foreground">
+                <li className="flex items-start">
+                  <span className="text-emerald-400 mr-2">🔢</span>
+                  {isDe ? 'Mengenprüfung' : 'Quantity Verification'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-emerald-400 mr-2">👁️</span>
+                  {isDe ? 'Sichtprüfung (Optik, Etiketten)' : 'Visual Check (Appearance, Labels)'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-emerald-400 mr-2">🛠️</span>
+                  {isDe ? 'Funktionstest (AQL 2.5)' : 'Function Test (AQL 2.5 Standard)'}
+                </li>
+                <li className="flex items-start">
+                  <span className="text-emerald-400 mr-2">📦</span>
+                  {isDe ? 'Verpackung & Versandmarken' : 'Packaging & Shipping Marks Check'}
+                </li>
+              </ul>
+              <div className="mt-auto">
+                <button
+                  onClick={() => handleOpenPayment('psi')}
+                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold rounded transition-colors mb-3"
+                >
+                  {isDe ? 'Inspektion buchen (500 $)' : 'Book Inspection ($500)'}
+                </button>
+                <a
+                  href="/sample_psi.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-center text-xs text-emerald-400 hover:underline"
+                >
+                  {isDe ? 'Muster-PDF ansehen' : 'View Sample PDF'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       <UnlockModal
