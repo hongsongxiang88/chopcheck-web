@@ -5,7 +5,7 @@ import { postsDe } from '@/lib/posts.de';
 import { posts } from '@/lib/posts';
 import HtmlLang from '@/components/HtmlLang';
 
-const BASE_URL = 'https://www.duediligences.org';
+const BASE_URL = 'https://duediligences.org';
 
 export function generateStaticParams() {
   return postsDe.map((post) => ({ slug: post.slug }));
