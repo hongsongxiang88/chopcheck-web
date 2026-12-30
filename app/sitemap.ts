@@ -3,13 +3,20 @@ import { posts } from '@/lib/posts';
 import { postsDe } from '@/lib/posts.de';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://www.duediligences.org';
+  const base = 'https://duediligences.org';
   const now = new Date();
 
   const homeAlternates = {
     languages: {
       en: `${base}`,
       de: `${base}/de`,
+    },
+  };
+
+  const blogIndexAlternates = {
+    languages: {
+      en: `${base}/blog`,
+      de: `${base}/de/blog`,
     },
   };
 
@@ -33,6 +40,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'weekly',
       priority: 0.8,
+      alternates: blogIndexAlternates,
+    },
+    {
+      url: `${base}/de/blog`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+      alternates: blogIndexAlternates,
     },
   ];
 
